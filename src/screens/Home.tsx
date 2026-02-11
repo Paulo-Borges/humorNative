@@ -6,6 +6,7 @@ import { Footer } from "../shared/components/Footer";
 import { BaseInput } from "../shared/components/BaseInput";
 import { theme } from "../shared/themes/Theme";
 import { useEffect, useState } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export const HomePage = () => {
   const navigation = useNavigation<TNavigationScreenProps>();
@@ -13,9 +14,18 @@ export const HomePage = () => {
 
   const [name, setName] = useState("");
 
+  // isso só executa se tiver mudança no newName
   useEffect(() => {
-    setName(params?.newName || "");
+    if (params?.newName) {
+      setName(params?.newName || "");
+    }
   }, [params?.newName]);
+
+  useEffect(() => {
+    AsyncStorage.getItem("user-name").then((value) => {
+      setName(value || "");
+    });
+  }, []);
 
   return (
     <>
