@@ -1,17 +1,25 @@
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useRoute } from "@react-navigation/native";
 import { StyleSheet, Text, TextInput, View } from "react-native";
-import { INavigationScreenProps } from "../Routes";
+import { TNavigationScreenProps, TRouteProps } from "../Routes";
 import { Header } from "../shared/components/Header";
 import { Footer } from "../shared/components/Footer";
 import { BaseInput } from "../shared/components/BaseInput";
 import { theme } from "../shared/themes/Theme";
+import { useEffect, useState } from "react";
 
 export const HomePage = () => {
-  const navigation = useNavigation<INavigationScreenProps>();
+  const navigation = useNavigation<TNavigationScreenProps>();
+  const { params } = useRoute<TRouteProps<"home">>();
+
+  const [name, setName] = useState("");
+
+  useEffect(() => {
+    setName(params?.newName || "");
+  }, [params?.newName]);
 
   return (
     <>
-      <Header name="Borges" />
+      <Header name={name} />
 
       <View style={{ flex: 1 }} />
 

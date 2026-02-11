@@ -10,7 +10,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { theme } from "./shared/themes/Theme";
 
 type IScreeDefinitions = {
-  home: undefined;
+  home: { newName: string } | undefined;
   detail: { rate: number };
   setUserName: undefined;
 };
@@ -73,9 +73,9 @@ export const AppRoutes = () => {
   );
 };
 
-export type INavigationScreenProps =
+export type TNavigationScreenProps =
   NativeStackNavigationProp<IScreeDefinitions>;
-export type IRouteProps<T extends keyof IScreeDefinitions> = RouteProp<
+export type TRouteProps<T extends keyof IScreeDefinitions> = RouteProp<
   IScreeDefinitions,
   T
 >;
