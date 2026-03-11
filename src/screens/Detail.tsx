@@ -7,7 +7,7 @@ export const DetailPage = () => {
 
   return (
     <>
-      <Text>Detail Page {params.rate}</Text>
+      <Text>Detail Pages {params.rate}</Text>
     </>
   );
 };
